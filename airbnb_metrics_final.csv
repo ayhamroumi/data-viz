@@ -1,0 +1,122 @@
+city,neighbourhood_cleansed,total_listings,median_price,mega_host_pct,median_min_nights
+Seattle,Adams,99,182.0,25.25,2.0
+Seattle,Alki,104,167.0,14.42,2.0
+Seattle,Arbor Heights,23,134.0,13.04,2.0
+Seattle,Atlantic,124,176.0,42.74,2.0
+Seattle,Belltown,306,170.0,47.71,2.0
+Seattle,Bitter Lake,23,125.0,8.7,3.0
+Seattle,Briarcliff,13,184.0,15.38,4.0
+Seattle,Brighton,49,132.0,30.61,2.0
+Seattle,Broadview,24,113.0,8.33,3.0
+Seattle,Broadway,281,155.0,37.01,2.0
+Seattle,Bryant,35,160.0,37.14,3.0
+Seattle,Cedar Park,13,149.0,7.69,3.0
+Seattle,Central Business District,74,192.5,44.59,4.5
+Seattle,Columbia City,79,133.0,16.46,2.0
+Seattle,Crown Hill,23,113.0,8.7,2.0
+Seattle,Dunlap,22,145.5,4.55,2.5
+Seattle,East Queen Anne,121,194.0,20.66,2.0
+Seattle,Eastlake,74,192.0,33.78,2.0
+Seattle,Fairmount Park,49,139.0,16.33,2.0
+Seattle,Fauntleroy,25,144.0,8.0,2.0
+Seattle,First Hill,119,159.0,29.41,3.0
+Seattle,Fremont,197,156.0,16.24,2.0
+Seattle,Gatewood,26,108.0,3.85,2.0
+Seattle,Genesee,43,159.0,20.93,2.0
+Seattle,Georgetown,16,144.0,0.0,2.0
+Seattle,Green Lake,91,164.0,18.68,2.0
+Seattle,Greenwood,97,129.0,11.34,2.0
+Seattle,Haller Lake,34,155.5,20.59,2.0
+Seattle,Harrison/Denny-Blaine,22,172.0,13.64,2.0
+Seattle,High Point,16,137.0,18.75,3.0
+Seattle,Highland Park,18,126.0,16.67,2.0
+Seattle,Interbay,13,233.0,7.69,2.0
+Seattle,Laurelhurst,20,173.5,10.0,2.0
+Seattle,Lawton Park,48,154.5,18.75,3.5
+Seattle,Leschi,35,164.0,22.86,2.0
+Seattle,Lower Queen Anne,104,209.5,27.88,2.0
+Seattle,Loyal Heights,63,162.0,9.52,2.0
+Seattle,Madison Park,18,235.5,11.11,3.5
+Seattle,Madrona,37,208.0,10.81,3.0
+Seattle,Mann,74,162.0,21.62,2.0
+Seattle,Maple Leaf,49,118.0,14.29,2.0
+Seattle,Matthews Beach,25,141.0,8.0,3.0
+Seattle,Mid-Beacon Hill,51,170.0,19.61,2.0
+Seattle,Minor,197,172.0,39.09,2.0
+Seattle,Montlake,37,147.0,5.41,2.0
+Seattle,Mount Baker,52,146.0,5.77,2.0
+Seattle,North Admiral,105,168.0,4.76,2.0
+Seattle,North Beach/Blue Ridge,23,152.0,30.43,2.0
+Seattle,North Beacon Hill,135,152.0,20.0,2.0
+Seattle,North College Park,27,138.0,14.81,2.0
+Seattle,North Delridge,34,139.5,11.76,2.0
+Seattle,North Queen Anne,101,173.0,24.75,2.0
+Seattle,Olympic Hills,18,146.0,27.78,3.0
+Seattle,Phinney Ridge,77,181.0,11.69,2.0
+Seattle,Pike-Market,78,228.0,38.46,6.0
+Seattle,Pinehurst,30,133.5,23.33,2.5
+Seattle,Pioneer Square,35,165.0,28.57,2.0
+Seattle,Portage Bay,16,149.5,12.5,30.0
+Seattle,Rainier Beach,44,144.5,6.82,2.0
+Seattle,Rainier View,14,191.0,28.57,2.0
+Seattle,Ravenna,73,153.0,26.03,2.0
+Seattle,Riverview,23,120.0,13.04,2.0
+Seattle,Roosevelt,38,151.0,23.68,2.0
+Seattle,Roxhill,10,134.5,10.0,2.0
+Seattle,Seaview,27,141.0,18.52,2.0
+Seattle,Seward Park,44,149.0,4.55,2.0
+Seattle,South Beacon Hill,26,130.0,26.92,2.0
+Seattle,South Delridge,28,126.5,0.0,2.0
+Seattle,South Lake Union,85,224.0,84.71,30.0
+Seattle,South Park,18,130.5,22.22,2.0
+Seattle,Southeast Magnolia,27,189.0,14.81,2.0
+Seattle,Stevens,100,167.5,10.0,2.0
+Seattle,Sunset Hill,26,139.0,23.08,2.0
+Seattle,University District,180,113.5,59.44,30.0
+Seattle,Victory Heights,27,167.0,11.11,2.0
+Seattle,View Ridge,10,228.5,30.0,2.0
+Seattle,Wallingford,201,152.0,31.84,2.0
+Seattle,Wedgwood,26,144.0,11.54,2.0
+Seattle,West Queen Anne,104,194.5,16.35,2.0
+Seattle,West Woodland,78,161.0,26.92,3.0
+Seattle,Westlake,20,140.5,30.0,2.0
+Seattle,Whittier Heights,58,132.0,12.07,2.0
+Seattle,Windermere,14,164.0,14.29,2.0
+Seattle,Yesler Terrace,64,123.5,85.94,1.0
+Washington D.C.,"Brightwood Park, Crestwood, Petworth",188,102.0,12.23,2.0
+Washington D.C.,"Brookland, Brentwood, Langdon",69,110.0,17.39,2.0
+Washington D.C.,"Capitol Hill, Lincoln Park",426,139.0,27.7,2.0
+Washington D.C.,"Capitol View, Marshall Heights, Benning Heights",60,105.5,8.33,2.0
+Washington D.C.,"Cathedral Heights, McLean Gardens, Glover Park",27,158.0,11.11,3.0
+Washington D.C.,"Cleveland Park, Woodley Park, Massachusetts Avenue Heights, Woodland-Normanstone Terrace",44,127.0,27.27,18.0
+Washington D.C.,"Colonial Village, Shepherd Park, North Portal Estates",14,145.5,14.29,2.0
+Washington D.C.,"Columbia Heights, Mt. Pleasant, Pleasant Plains, Park View",229,121.0,7.86,2.0
+Washington D.C.,"Congress Heights, Bellevue, Washington Highlands",83,108.0,3.61,2.0
+Washington D.C.,"Deanwood, Burrville, Grant Park, Lincoln Heights, Fairmont Heights",45,116.0,8.89,2.0
+Washington D.C.,"Douglas, Shipley Terrace",17,171.0,5.88,3.0
+Washington D.C.,"Downtown, Chinatown, Penn Quarters, Mount Vernon Square, North Capitol Street",173,246.0,64.16,3.0
+Washington D.C.,"Dupont Circle, Connecticut Avenue/K Street",258,140.0,46.51,3.0
+Washington D.C.,"Edgewood, Bloomingdale, Truxton Circle, Eckington",267,131.0,11.99,2.0
+Washington D.C.,"Fairfax Village, Naylor Gardens, Hillcrest, Summit Park",13,93.0,0.0,2.0
+Washington D.C.,"Friendship Heights, American University Park, Tenleytown",34,130.5,2.94,2.0
+Washington D.C.,"Georgetown, Burleith/Hillandale",113,178.0,37.17,2.0
+Washington D.C.,"Hawthorne, Barnaby Woods, Chevy Chase",17,138.0,11.76,3.0
+Washington D.C.,Historic Anacostia,24,103.5,4.17,2.0
+Washington D.C.,"Howard University, Le Droit Park, Cardozo/Shaw",97,144.0,23.71,2.0
+Washington D.C.,"Ivy City, Arboretum, Trinidad, Carver Langston",165,117.0,19.39,2.0
+Washington D.C.,"Kalorama Heights, Adams Morgan, Lanier Heights",106,136.5,13.21,2.0
+Washington D.C.,"Lamont Riggs, Queens Chapel, Fort Totten, Pleasant Hill",64,104.0,1.56,2.0
+Washington D.C.,"Mayfair, Hillbrook, Mahaning Heights",25,173.0,8.0,2.0
+Washington D.C.,"Near Southeast, Navy Yard",68,191.5,66.18,4.0
+Washington D.C.,"North Cleveland Park, Forest Hills, Van Ness",15,128.0,0.0,2.0
+Washington D.C.,"North Michigan Park, Michigan Park, University Heights",50,90.0,18.0,2.0
+Washington D.C.,"River Terrace, Benning, Greenway, Dupont Park",37,107.0,5.41,2.0
+Washington D.C.,"Shaw, Logan Circle",180,180.0,18.33,2.0
+Washington D.C.,"Sheridan, Barry Farm, Buena Vista",26,139.5,7.69,3.0
+Washington D.C.,"Southwest Employment Area, Southwest/Waterfront, Fort McNair, Buzzard Point",63,185.0,25.4,2.0
+Washington D.C.,"Spring Valley, Palisades, Wesley Heights, Foxhall Crescent, Foxhall Village, Georgetown Reservoir",21,180.0,4.76,3.0
+Washington D.C.,"Takoma, Brightwood, Manor Park",86,117.0,8.14,2.0
+Washington D.C.,"Twining, Fairlawn, Randle Highlands, Penn Branch, Fort Davis Park, Fort Dupont",70,119.0,5.71,2.0
+Washington D.C.,"Union Station, Stanton Park, Kingman Park",432,135.0,16.67,2.0
+Washington D.C.,"West End, Foggy Bottom, GWU",23,160.0,8.7,1.0
+Washington D.C.,"Woodridge, Fort Lincoln, Gateway",32,152.0,15.62,2.0
