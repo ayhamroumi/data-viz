@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airbnb Market Comparison</title>
+  
+  <!-- Load D3.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <!-- Load Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Dark Theme Aesthetics */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      margin: 0;
+    }
+    .dashboard-wrapper {
+      background: #1e1e1e;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      max-width: 900px;
+      width: 100%;
+    }
+    .header h2 { margin: 0 0 10px 0; color: #ffffff; font-weight: 700; }
+    .header p { margin: 0 0 20px 0; color: #a0a0a0; font-size: 14px; }
+    
+    /* Interactive Controls */
+    .controls {
+      display: flex; gap: 30px; background: #2a2a2a; padding: 15px 20px;
+      border-radius: 8px; margin-bottom: 20px; align-items: center;
+    }
+    .control-group { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    select, input[type="range"] {
+      background: #1e1e1e; color: white; border: 1px solid #444;
+      padding: 5px 10px; border-radius: 4px; font-family: 'Inter', sans-serif;
+    }
+    
+    /* Tooltip */
+    .tooltip {
+      position: absolute; text-align: left; padding: 15px; font-size: 13px;
+      background: rgba(30, 30, 30, 0.95); color: white; border-left: 4px solid #2b5c8f;
+      border-radius: 6px; pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      transition: opacity 0.2s ease-in-out; z-index: 10;
+    }
+    .tooltip h4 { margin: 0 0 8px 0; font-size: 15px; color: #fff; font-weight: 600;}
+    .tooltip span { font-weight: 600; color: #aaa; }
+    
+    /* D3 Axis Styling */
+    .domain { display: none; } 
+    .tick line { stroke: #333; stroke-dasharray: 4, 4; } 
+    .tick text { fill: #888; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+  <div class="header">
+    <h2>Airbnb Market Comparison</h2>
+    <p>Explore homogenization vs. local reality. Use the controls below to filter the neighborhood data.</p>
+  </div>
+  
+  <div class="controls">
+    <div class="control-group">
+      <label for="city-filter">City:</label>
+      <select id="city-filter">
+        <option value="All">All Cities</option>
+        <option value="Seattle">Seattle</option>
+        <option value="Washington D.C.">Washington D.C.</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="listing-slider">Min. Listings: <span id="slider-val">10</span></label>
+      <input type="range" id="listing-slider" min="10" max="300" step="10" value="10">
+    </div>
+  </div>
+
+  <div id="bubble-chart"></div>
+</div>
+
+<!-- Hidden div for D3 tooltips -->
+<div id="tooltip" class="tooltip" style="opacity: 0;"></div>
+
+<script>
+// 1. YOUR LIVE DATA URL (Direct from your GitHub Gist)
+const csvUrl = "https://gist.githubusercontent.com/ayhamroumi/0417befecabccdd011f4f149ef685e53/raw/838e661150f212343978b81869f9d6380d119c20/airbnb_metrics.csv";
+
+// 2. SETUP SVG
+const width = 800, height = 450;
+const margin = { top: 40, right: 150, bottom: 60, left: 60 };
+
+const svg = d3.select("#bubble-chart")
+  .append("svg")
+  .attr("viewBox", `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`)
+  .append("g")
+  .attr("transform", `translate(${margin.left},${margin.top})`);
+
+let rawData = []; // Will hold our fetched data
+
+// 3. SCALES & AXES
+const xScale = d3.scaleLinear().range([0, width]);
+const yScale = d3.scaleLinear().range([height, 0]);
+const rScale = d3.scaleSqrt().range([3, 35]); 
+const colorScale = d3.scaleOrdinal()
+  .domain(["Seattle", "Washington D.C."])
+  .range(["#d95f02", "#2b5c8f"]); // Orange for Seattle, Blue for DC
+
+const xAxis = svg.append("g").attr("transform", `translate(0,${height})`);
+const yAxis = svg.append("g");
+
+// Axis Labels
+svg.append("text").attr("x", width / 2).attr("y", height + 45)
+  .style("text-anchor", "middle").style("fill", "#ccc").style("font-weight", 600)
+  .text("Mega-Host Market Share (%)");
+
+svg.append("text").attr("transform", "rotate(-90)").attr("y", -45).attr("x", -height / 2)
+  .style("text-anchor", "middle").style("fill", "#ccc").style("font-weight", 600)
+  .text("Median Nightly Price ($)");
+
+const tooltip = d3.select("#tooltip");
+
+// 4. FETCH DATA
+d3.csv(csvUrl, d3.autoType).then(function(data) {
+  
+  rawData = data;
+  
+  // Set domains based on FULL data so axes don't resize jarringly when filtering
+  xScale.domain([0, d3.max(rawData, d => d.mega_host_pct) + 5]);
+  yScale.domain([0, d3.max(rawData, d => d.median_price) + 20]);
+  rScale.domain([0, d3.max(rawData, d => d.total_listings)]);
+
+  // Render axes
+  xAxis.call(d3.axisBottom(xScale).tickSize(-height).ticks(8)).call(g => g.select(".domain").remove());
+  yAxis.call(d3.axisLeft(yScale).tickSize(-width).ticks(6)).call(g => g.select(".domain").remove());
+
+  // Initial draw
+  updateChart(rawData);
+  drawLegend();
+
+}).catch(error => {
+  console.error("Error fetching data from Gist: ", error);
+  alert("Could not load data. Please check the console for details.");
+});
+
+// 5. THE D3 GENERAL UPDATE PATTERN
+function updateChart(filteredData) {
+  
+  // Bind data using the specific neighborhood name as the key
+  const circles = svg.selectAll(".bubble")
+    .data(filteredData, d => d.neighbourhood_cleansed); 
+
+  // EXIT phase: remove bubbles that don't match the filter
+  circles.exit()
+    .transition().duration(500)
+    .attr("r", 0)
+    .remove();
+
+  // ENTER phase: create new bubbles
+  const enterCircles = circles.enter()
+    .append("circle")
+    .attr("class", "bubble")
+    .attr("cx", d => xScale(d.mega_host_pct))
+    .attr("cy", d => yScale(d.median_price))
+    .attr("r", 0) // start at 0 for pop-in animation
+    .style("fill", d => colorScale(d.city))
+    .style("stroke", "#121212")
+    .style("stroke-width", 1.5)
+    .style("opacity", 0.8)
+    .on("mouseover", function(event, d) {
+      tooltip.style("opacity", 1);
+      d3.select(this).transition().duration(200).attr("r", rScale(d.total_listings) + 5).style("opacity", 1);
+    })
+    .on("mousemove", function(event, d) {
+      tooltip.style("border-left-color", colorScale(d.city));
+      tooltip.html(`<h4>${d.neighbourhood_cleansed}</h4>
+                    <span>City:</span> ${d.city}<br>
+                    <span>Price:</span> $${d.median_price}<br>
+                    <span>Mega-Hosts:</span> ${d.mega_host_pct}%<br>
+                    <span>Min Nights:</span> ${d.median_min_nights} days<br>
+                    <span>Total Listings:</span> ${d.total_listings}`)
+        .style("left", (event.pageX + 20) + "px")
+        .style("top", (event.pageY - 20) + "px");
+    })
+    .on("mouseleave", function(event, d) {
+      tooltip.style("opacity", 0);
+      d3.select(this).transition().duration(200).attr("r", rScale(d.total_listings)).style("opacity", 0.8);
+    });
+
+  // UPDATE phase: animate both new and existing bubbles to their correct radius
+  enterCircles.merge(circles)
+    .transition().duration(1000)
+    .attr("cx", d => xScale(d.mega_host_pct))
+    .attr("cy", d => yScale(d.median_price))
+    .attr("r", d => rScale(d.total_listings));
+}
+
+// 6. EVENT LISTENERS FOR CONTROLS
+d3.select("#city-filter").on("change", applyFilters);
+d3.select("#listing-slider").on("input", function() {
+  d3.select("#slider-val").text(this.value);
+  applyFilters();
+});
+
+function applyFilters() {
+  const selectedCity = d3.select("#city-filter").property("value");
+  const minListings = +d3.select("#listing-slider").property("value");
+
+  const filtered = rawData.filter(d => {
+    const cityMatch = selectedCity === "All" || d.city === selectedCity;
+    const sizeMatch = d.total_listings >= minListings;
+    return cityMatch && sizeMatch;
+  });
+
+  updateChart(filtered);
+}
+
+// 7. LEGEND
+function drawLegend() {
+  const legend = svg.append("g").attr("transform", `translate(${width + 30}, 20)`);
+  const cities = ["Seattle", "Washington D.C."];
+  cities.forEach((city, i) => {
+    legend.append("circle").attr("cx", 0).attr("cy", i * 30).attr("r", 7).style("fill", colorScale(city));
+    legend.append("text").attr("x", 15).attr("y", i * 30 + 5)
+          .text(city).style("font-size", "14px").style("fill", "#ccc").attr("alignment-baseline", "middle");
+  });
+}
+</script>
+</body>
+</html>
